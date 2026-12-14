@@ -318,7 +318,7 @@ slider.addEventListener("input", () => {
 helpButton.addEventListener("click", () => showHelp(helpText.hidden));
 modeSwitch.addEventListener("click", () => {
   switchMode(!testMode);
-  try { history.replaceState(null, "", testMode ? "#testlage" : "#toppen"); } catch {}
+  try { history.replaceState(null, "", testMode ? "#testlage" : location.pathname + location.search); } catch {}
 });
 window.addEventListener("hashchange", () => switchMode(location.hash === "#testlage"));
 
