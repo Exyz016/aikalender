@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="sv">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#10192a">
+    <title>Den försvunna Julstjärnan · Julkalender</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="wrap masthead" id="toppen">
+        <a class="brand" href="#toppen"><span class="spark" aria-hidden="true">✦</span> Jul i Granvik</a>
+        <small>1–24 december</small>
+        <div id="mode-controls">
+            <button type="button" id="mode-switch" role="switch" aria-checked="false"><span
+                    class="switch-track"></span>Tester</button>
+            <button type="button" id="mode-help" aria-label="Om testerna" aria-controls="help-text"
+                aria-expanded="false"><span>?</span></button>
+        </div>
+    </header>
+
+    <div id="help-text" hidden>
+        <p>Slå på Tester och dra i reglaget för att låtsas att det är ett annat datum. Kalender, Avsnitt och Julsång
+            följer det datumet. Dina vanliga sedda avsnitt påverkas inte.</p>
+    </div>
+    <div id="date-tester" class="wrap" hidden>
+        <label for="date-slider">Låtsas att det är <strong id="date-label"></strong></label>
+        <input type="range" id="date-slider" min="0" max="24" step="1">
+    </div>
+
+    <main class="wrap">
+        <section class="hero" aria-labelledby="page-title">
+            <span class="hero-image blinds" aria-hidden="true"></span>
+            <div class="hero-copy">
+                <p class="eyebrow">Julkalender i 24 avsnitt</p>
+                <h1 id="page-title"><span>Den försvunna</span> <span class="title-light">Julstjärnan</span></h1>
+                <p class="hero-summary">Julstjärnan är borta från Granviks klocktorn. Hur ska pappa nu hitta hem till
+                    jul? Alva följer ett guldspår i snön. Vid bron hör hon tre toner som hon känner igen.</p>
+                <div class="hero-actions">
+                    <button class="primary" type="button" id="start"><span class="play" aria-hidden="true"></span><span
+                            id="start-label">Öppna första luckan</span></button>
+                    <button class="control" type="button" id="watch-full" hidden><span class="play"
+                            aria-hidden="true"></span>Se hela julkalendern</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="view-tabs" role="tablist" aria-label="Välj vy">
+            <button type="button" role="tab" id="tab-kalender" aria-controls="pane-kalender"
+                aria-selected="true">Kalender</button>
+            <button type="button" role="tab" id="tab-avsnitt" aria-controls="pane-avsnitt" aria-selected="false"
+                tabindex="-1">Avsnitt</button>
+            <button type="button" role="tab" id="tab-julsang" aria-controls="pane-julsang" aria-selected="false"
+                tabindex="-1">Julsång</button>
+        </div>
+
+        <div id="pane-kalender" role="tabpanel" aria-labelledby="tab-kalender">
+            <p class="empty-note" hidden>Första luckan öppnas 1 december.</p>
+            <ol id="calendar-list"></ol>
+        </div>
+
+        <div id="pane-avsnitt" role="tabpanel" aria-labelledby="tab-avsnitt" hidden>
+            <p class="empty-note" hidden>Första luckan öppnas 1 december.</p>
+            <section class="episode-section" aria-labelledby="doors-title">
+                <div class="section-top">
+                    <div>
+                        <h2 id="doors-title">Öppna en lucka</h2>
+                        <p>Välj en dag för att spela avsnittet med ljud.</p>
+                    </div>
+                    <div class="counter"><span id="count" aria-live="polite">0 av 24 sedda</span><progress id="progress"
+                            value="0" max="24" aria-label="Sedda avsnitt"></progress></div>
+                </div>
+                <ol class="episode-grid" id="episode-grid"></ol>
+                <noscript>
+                    <p>Aktivera JavaScript i webbläsaren för att öppna luckorna.</p>
+                </noscript>
+            </section>
+        </div>
+
+        <div id="pane-julsang" role="tabpanel" aria-labelledby="tab-julsang" hidden>
+            <section class="julsang">
+                <h2>Lys, lilla stjärna</h2>
+                <p id="song-locked">🔒 Julsången kan bara spelas på julafton.</p>
+                <div id="song-player">
+                    <audio id="song" controls preload="none" aria-label="Lys, lilla stjärna"
+                        src="lys-lilla-stjarna.mp3"></audio>
+                    <a class="song-link" href="lys-lilla-stjarna.mp3" download>Hämta julsången som MP3</a>
+                </div>
+                <div class="verses">
+                    <p id="verse-0">Lys, lilla stjärna, lys över byn.</p>
+                    <p id="verse-1">Rita en väg av guld över skyn.</p>
+                    <p id="verse-2">Snön ligger mjuk över gårdar och hus.</p>
+                    <p id="verse-3">Mormor har tänt sitt finaste ljus.</p>
+                    <p id="verse-4">Lys, lilla stjärna, högt i det blå.</p>
+                    <p id="verse-5">Visa min pappa var han ska gå.</p>
+                    <p id="verse-6">Hör hur han visslar! Nu vet jag vem</p>
+                    <p id="verse-7">stjärnan har visat vägen hem.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="wrap footer"><span class="spark" aria-hidden="true">✦</span>God jul från Granvik!</footer>
+
+    <dialog id="player" aria-labelledby="player-title">
+        <header class="player-head">
+            <div>
+                <p class="eyebrow" id="player-date"></p>
+                <h2 class="dialog-title" id="player-title"></h2>
+            </div>
+            <button class="close-btn" type="button" id="close" aria-label="Stäng spelaren" autofocus>×</button>
+        </header>
+        <div class="video-shell" id="video-shell">
+            <video id="clip" controls playsinline preload="metadata" aria-label="Avsnitt"></video>
+            <button class="primary manual-play" id="manual-play" type="button" hidden><span class="play"
+                    aria-hidden="true"></span> Spela med ljud</button>
+        </div>
+        <p id="play-error" role="alert" hidden>Klippet gick inte att spela här. Prova att hämta MP4-filen.</p>
+        <div class="player-nav">
+            <button class="control" id="previous" type="button">Föregående</button>
+            <button class="control" id="next" type="button">Nästa lucka</button>
+            <a class="download" id="download">Hämta MP4</a>
+        </div>
+        <details id="transcript">
+            <summary>Läs avsnittets text</summary>
+            <div id="lines"></div>
+        </details>
+    </dialog>
+
+    <dialog id="door-dialog" aria-labelledby="door-title">
+        <p id="door-date"></p>
+        <h2 id="door-title"></h2>
+        <p id="door-text"></p>
+        <button type="button" id="door-watch">▶ Se avsnittet</button>
+        <button type="button" id="door-close">Stäng</button>
+    </dialog>
+
+    <script id="story-data" type="application/json">[
+    {"day":1,"title":"Den tomma kroken","filename":"01-den-tomma-kroken.mp4","beats":["Varje jul visar Julstjärnan vägen hem till Granvik.","I år är kroken tom. Hur ska pappa hitta hem till jul?","I snön får Alva syn på ett spår av guld."]},
+    {"day":2,"title":"Fjädern vid bron","filename":"02-fjadern-vid-bron.mp4","beats":["Guldspåret leder Alva till bron.","På räcket ligger en blå fjäder. Den är alldeles varm.","Under bron klingar tre toner."]},
+    {"day":3,"title":"Pappas melodi","filename":"03-pappas-melodi.mp4","beats":["Det är ju melodin som pappa alltid visslar vid grinden!","Alva lyssnar. En liten klocka svänger under bron.","Från kvarnen hörs samma tre toner."]},
+    {"day":4,"title":"Julpost i kvarnen","filename":"04-julpost-i-kvarnen.mp4","beats":["På mjölnarens bänk ligger ett kuvert. Det är tomt.","Alva håller upp det mot sin lykta.","Då ritar ljuset en gyllene stig på papperet."]},
+    {"day":5,"title":"Kartan vaknar","filename":"05-kartan-vaknar.mp4","beats":["Stigen går genom skogen. Vid sjön glimmar Julstjärnan på kartan.","Alva viker ihop kartan och ger sig av.","Bakom första granen viftar en vit svanstipp."]},
+    {"day":6,"title":"Den röda räven","filename":"06-den-roda-raven.mp4","beats":["En räv knycker kartan ur Alvas vante.","”Hörru! Den där behöver jag ju!”","Räven stannar och ser på henne. Vill han visa vägen?"]},
+    {"day":7,"title":"Där isen sjunger","filename":"07-dar-isen-sjunger.mp4","beats":["Knak! En spricka far över isen där kartans stig går.","Räven släpper kartan på stranden. Nu förstår Alva.","”Du kan en bättre väg!” Borta vid viken syns ett rött hus."]},
+    {"day":8,"title":"Huset vid vattnet","filename":"08-huset-vid-vattnet.mp4","beats":["Spåren efter rävens tassar slutar vid ett båthus.","Där hittar Alva en spegel med skaft av trä.","En strimma månsken träffar glaset."]},
+    {"day":9,"title":"Huset i spegeln","filename":"09-huset-i-spegeln.mp4","beats":["Alva vrider spegeln. Månskenet dansar på väggen.","Ett tak. En dörr. Rutor av glas.","”Mormors gamla växthus!” ropar Alva."]},
+    {"day":10,"title":"En stjärna av papper","filename":"10-en-stjarna-av-papper.mp4","beats":["I växthuset hänger en stjärna. Alva håller andan.","Den är av papper. Men det klingar någonstans.","Bakom en kruka hittar hon tre små bjällror."]},
+    {"day":11,"title":"Tre toner till jul","filename":"11-tre-toner-till-jul.mp4","beats":["Alva provar bjällrorna. De har var sin ton.","Hon spelar melodin från bron, precis som pappa brukar vissla.","På sista tonen går en lucka i golvet upp."]},
+    {"day":12,"title":"Ugglan i trappan","filename":"12-ugglan-i-trappan.mp4","beats":["En uggla fladdrar upp ur luckan.","Alva visar den blå fjädern. Ugglan svarar med en bugning.","Sedan flyger den nerför trappan. Alva följer efter."]},
+    {"day":13,"title":"Fjäderns hemlighet","filename":"13-fjaderns-hemlighet.mp4","beats":["Trappan mynnar ut vid ett torn högt över Granvik.","Ugglan pekar med vingen på en fjäder i muren.","Alva rör vid den med sin blå fjäder. Stenen glider undan."]},
+    {"day":14,"title":"Hundra stjärnor","filename":"14-hundra-stjarnor.mp4","beats":["På hyllorna står hundra stjärnor av glas.","Alla speglar ett och samma ljus. Varifrån kommer det?","Alva lyfter lyktan. Där uppe i bjälkarna ligger ett bo."]},
+    {"day":15,"title":"Vinda och Julstjärnan","filename":"15-vinda-och-julstjarnan.mp4","beats":["Ur boet kikar en liten vind fram. I famnen lyser Julstjärnan!","”Jag heter Vinda. Stormen ryckte loss den och jag fångade den.”","”Men titta på den ena spetsen …”"]},
+    {"day":16,"title":"Den spruckna spetsen","filename":"16-den-spruckna-spetsen.mp4","beats":["Ur en spricka i Julstjärnan sipprar ljuset ut.","”Den är gjord av ljus från byns jullyktor”, säger Vinda.","”Då vet jag hur vi lagar den!” Alva rusar ner till byn."]},
+    {"day":17,"title":"Mormors mörka fönster","filename":"17-mormors-morka-fonster.mp4","beats":["Hos mormor är fönstren mörka. Alva knackar på.","”Jag väntar på att Julstjärnan ska tändas”, säger mormor.","”Men mormor, i år är det den som väntar på dig!”"]},
+    {"day":18,"title":"Den första jullyktan","filename":"18-den-forsta-jullyktan.mp4","beats":["Mormor tänder sin jullykta och ställer den i fönstret.","Högt uppe i tornet blinkar Julstjärnan till svar.","Räven skäller till. Ett fönster räcker visst inte."]},
+    {"day":19,"title":"Ljus från varje hus","filename":"19-ljus-fran-varje-hus.mp4","beats":["”Tänd era jullyktor!” ropar Alva och springer efter räven.","En efter en glimmar rutorna längs vägen.","Från tornet ser Vinda hur ljuset söker sig uppför backen."]},
+    {"day":20,"title":"En tråd av guld","filename":"20-en-trad-av-guld.mp4","beats":["När Alva kommer tillbaka har sprickan blivit en tunn guldtråd.","Julstjärnan lyfter från bordet. Den lyser igen!","”Nu ska du hem”, viskar Alva och tar emot den."]},
+    {"day":21,"title":"Stormen är tillbaka","filename":"21-stormen-ar-tillbaka.mp4","beats":["Mitt på torget rycker stormen i Julstjärnan.","Alva håller den tätt intill sig. Mormor lyser med sin lykta.","Men vart tog klocktornet vägen i all snö?"]},
+    {"day":22,"title":"Vindas löfte","filename":"22-vindas-lofte.mp4","beats":["”Håll i Julstjärnan”, viskar Vinda. ”Jag tar snön.”","Hon virvlar runt och samlar flingorna i två stora moln.","Mellan dem ser Alva trappan till klocktornet."]},
+    {"day":23,"title":"Innan klockan slår","filename":"23-innan-klockan-slar.mp4","beats":["Alva bär Julstjärnan uppför de sista trappstegen.","Där är kroken! Hon sträcker sig så långt hon kan.","Klick. Julstjärnan sitter fast. Då slår klockan."]},
+    {"day":24,"title":"Hemma till jul","filename":"24-hemma-till-jul.mp4","beats":["På julafton lyser Julstjärnan ända bort till skogsbrynet.","Från grinden hörs tre välbekanta toner. ”Pappa!”","”Jag följde Julstjärnan hela vägen hem. God jul, Alva!”"]}
+    ]</script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
